@@ -388,7 +388,7 @@ export const roundups: Roundup[] = [
     teaser: "We'd spend small money on tape, a dry bag, and a spare stove. A backpacking tent or a winter bag is the wrong place to save.",
     who: "You're filling a gap at a car camp, or you need a cheap spare for the backpack.",
     productSlugs: ["brs-3000", "dry-bag", "tenacious-tape", "wash-bins", "z-lite", "sawyer-squeeze"],
-    one: "We'd buy the dry bag, the tape, and a second light. Skip the $40 tent.",
+    one: "We'd buy the dry bag, the tape, and a second light. Skip spending this budget on a tent.",
     faqs: [
       { q: "What should I never cheap out on?", a: "Your shelter in bad weather, a sleep system for the real temperature, and your footwear." },
       { q: "Is a $50 sleeping bag enough?", a: "For a warm summer car camp, maybe. For backpacking near freezing, no." },
@@ -1098,7 +1098,7 @@ export const compares: Compare[] = [
       { label: "Pack size", left: "Tiny", right: "Moderate" },
       { label: "Durability", left: "Thin", right: "A bit tougher" },
       { label: "Try-on", left: "Often online", right: "Easier in a shop" },
-      { label: "Budget", left: "Often under $150", right: "Often under $150" },
+      { label: "Budget", left: "Budget", right: "Budget" },
     ],
     verdict: "If you backpack, we'd default to the Helium. If you day hike and you run cold, default to the Rainier after you try it over a fleece.",
     faqs: [
