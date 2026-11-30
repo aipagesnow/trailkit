@@ -72,7 +72,7 @@ export const roundups: Roundup[] = [
     kicker: "Roundup · Shelters",
     category: "tents",
     answer:
-      "None of these tents is under $50. For that budget, see the [under-$50 gear page](/best/budget-under-50). Every pick here sits in the Budget to Mid price bands. The lighter Upper mid tents are on the main backpacking tents page. The REI Co-op Half Dome 2 Plus is the roomy first freestanding tent, a value step-up for short weekends, not a sub-$50 shelter. The MSR Elixir 2 is the simple freestanding alternative at about 5 lb. The Six Moon Designs Lunar Solo is the light budget pick if you hike alone and you'll accept single-wall condensation. The REI Co-op Passage 2 is the cheapest real tent here, for first nights close to the car. Cheap out on a sit pad, not on a storm shelter.",
+      "None of these tents is under $50. For that budget, see the [under-$50 gear page](/best/budget-under-50). Every pick here sits in the Budget to Mid price bands. The lighter Upper mid tents are on the main backpacking tents page. The REI Co-op Half Dome 2 Plus is the roomy first freestanding tent, a value step-up for short weekends, not a cheap emergency shelter. The MSR Elixir 2 is the simple freestanding alternative at about 5 lb. The Six Moon Designs Lunar Solo is the light budget pick if you hike alone and you'll accept single-wall condensation. The REI Co-op Passage 2 is the cheapest real tent here, for first nights close to the car. Cheap out on a sit pad, not on a storm shelter.",
     teaser: "Stay in the Budget to Mid band. The Half Dome 2 Plus is for a first weekend, the Elixir for a simple pitch, and the Lunar Solo if you hike alone.",
     who: "You're new and spending carefully, you're a pair who'll accept extra weight for a lower price, or you hike solo and don't need a flagship tent.",
     productSlugs: ["half-dome-2-plus", "msr-elixir-2", "lunar-solo", "rei-passage-2"],
@@ -238,8 +238,8 @@ export const roundups: Roundup[] = [
     kicker: "Roundup · Rain",
     category: "shells",
     answer:
-      "This page is for hiking shells under $150, not rain coats under $50. Under $150, we'd start with the Outdoor Research Helium if pack size matters, or the REI Rainier if you want to try it on and like pit zips. Either one keeps a day of rain out, but it'll wet out sooner than a $300 jacket, and neither is a warm layer. The Torrentshell usually sits just above the cap, so it's here to show you when spending more makes sense.",
-    teaser: "Under this cap, we'd start with the Helium as the packable default. Rainier is the shell you can try on. A rain jacket isn't a warm layer.",
+      "This page is for hiking shells under $150, not rain coats under $50. For this list, we'd start with the Outdoor Research Helium if pack size matters, or the REI Rainier if you want to try it on and like pit zips. Either one keeps a day of rain out, but it'll wet out sooner than a $300 jacket, and neither is a warm layer. The Torrentshell is here so you can see when a tougher everyday shell is worth spending more.",
+    teaser: "For this list, we'd start with the Helium as the packable default. Rainier is the shell you can try on. A rain jacket isn't a warm layer.",
     who: "You need a real rain layer, and you don't have an alpine shell budget.",
     productSlugs: ["helium", "rainier", "precip", "stormline", "torrentshell"],
     one: "We'd buy the Helium if pack size matters. Buy the Rainier if you can try it on and you want pit zips. Re-proof either when rain stops beading.",
@@ -1087,7 +1087,7 @@ export const compares: Compare[] = [
   {
     slug: "helium-vs-rainier",
     title: "OR Helium vs REI Rainier",
-    description: "Outdoor Research Helium vs REI Rainier for hikers shopping under about $150.",
+    description: "Outdoor Research Helium vs REI Rainier for hikers comparing a packable shell and a try-on trail shell.",
     h1: "Helium vs Rainier",
     kicker: "Comparison · Rain",
     answer:
@@ -1098,7 +1098,6 @@ export const compares: Compare[] = [
       { label: "Pack size", left: "Tiny", right: "Moderate" },
       { label: "Durability", left: "Thin", right: "A bit tougher" },
       { label: "Try-on", left: "Often online", right: "Easier in a shop" },
-      { label: "Budget", left: "Budget", right: "Budget" },
     ],
     verdict: "If you backpack, we'd default to the Helium. If you day hike and you run cold, default to the Rainier after you try it over a fleece.",
     faqs: [

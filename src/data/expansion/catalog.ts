@@ -1760,10 +1760,6 @@ export const extraProducts: Product[] = [
       {
         "label": "Use",
         "value": "Short trips"
-      },
-      {
-        "label": "Price",
-        "value": "Budget"
       }
     ],
     "tags": [
@@ -2474,10 +2470,6 @@ export const extraProducts: Product[] = [
       {
         "label": "Fill",
         "value": "Fleece"
-      },
-      {
-        "label": "Price",
-        "value": "Budget"
       }
     ],
     "tags": [
@@ -2558,10 +2550,6 @@ export const extraProducts: Product[] = [
       {
         "label": "Use",
         "value": "Hiking and tents"
-      },
-      {
-        "label": "Price",
-        "value": "Budget"
       }
     ],
     "tags": [
@@ -3482,10 +3470,6 @@ export const extraProducts: Product[] = [
       {
         "label": "Use",
         "value": "Cool hiking"
-      },
-      {
-        "label": "Price",
-        "value": "Mid"
       }
     ],
     "tags": [

@@ -503,11 +503,11 @@ export const extraRoundups: Roundup[] = [
   {
     "slug": "budget-rain-shells",
     "title": "Best Rain Coats Under $50 and Cheap Backup Jackets",
-    "description": "Cheap rain jackets for the car, day pack and short hikes, including an under-$50 spare: Columbia Watertight II, Frogg Toggs Ultra-Lite, and Marmot PreCip Eco.",
+    "description": "Cheap rain jackets for the car, day pack and short hikes, including a spare you can keep in the car: Columbia Watertight II, Frogg Toggs Ultra-Lite, and Marmot PreCip Eco.",
     "h1": "Best rain coats under $50, and cheap jackets for short hikes",
     "kicker": "Roundup · Rain",
     "category": "shells",
-    "answer": "If you need a rain coat under $50, the Frogg Toggs Ultra-Lite is the emergency spare: about 10 oz, cheap, and not built to live in. The Columbia Watertight II is the everyday cheap jacket for town rain and short hikes, though it often sits above that budget. The Marmot PreCip Eco is the step up if that cheap jacket will also see real trail, and it usually costs more. If you'll hike in the jacket all day, use the rain jackets under $150 page instead.",
+    "answer": "For a cheap rain coat, the Frogg Toggs Ultra-Lite is the emergency spare: about 10 oz, cheap, and not built to live in. The Columbia Watertight II is the everyday cheap jacket for town rain and short hikes. The Marmot PreCip Eco is the step up if that cheap jacket will also see real trail. If you'll hike in the jacket all day, use the rain jackets under $150 page instead.",
     "who": "This is for you if you want a spare in the pack or the car, or a basic rain jacket for a short trip. It isn't a shell for a week of steady rain.",
     "productSlugs": [
       "columbia-watertight",

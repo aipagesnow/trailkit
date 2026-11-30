@@ -27,14 +27,14 @@ export const AMAZON_ALTERNATIVES: Record<string, AmazonAlternative> = {
     asin: "B0CMS33YXX",
     name: "Marmot PreCip Eco Rain Jacket (men's)",
     short: "Marmot PreCip Eco",
-    reason: "It's a lightweight waterproof rain shell in the same price band as the Helium. The Helium UL listed there costs more.",
+    reason: "It's a lightweight waterproof rain shell, and it's the closest current amazon.com listing to the Helium. The Helium UL listed there is a different jacket.",
   },
   rainier: {
     asin: "B0CLR98667",
     name: "Columbia Watertight II Rain Jacket (men's)",
     short: "Columbia Watertight II",
     productSlug: "columbia-watertight",
-    reason: "It's a budget waterproof rain jacket from Columbia in the same lower price band as the Rainier.",
+    reason: "It's a budget waterproof rain jacket from Columbia, and it's the closest current amazon.com listing to the Rainier.",
   },
   "magma-hoody": {
     asin: "B0DKM5JXNJ",
@@ -177,14 +177,14 @@ export const AMAZON_ALTERNATIVES: Record<string, AmazonAlternative> = {
     asin: "B0CLRBRZHS",
     name: "Columbia Powder Lite II Jacket (men's)",
     short: "Columbia Powder Lite II",
-    reason: "It's a light synthetic-insulated jacket from Columbia that costs less than the Nano Puff.",
+    reason: "It's a light synthetic-insulated jacket from Columbia that does a similar everyday job to the Nano Puff.",
   },
   "rei-merino-185": {
     asin: "B0B5297P82",
     name: "Smartwool Classic Thermal Merino Crew (men's)",
     short: "Smartwool Classic Thermal",
     productSlug: "smartwool-classic-thermal",
-    reason: "It's a merino crew base layer from Smartwool in a heavier thermal weight, so it's warmer and usually costs more than the REI layer.",
+    reason: "It's a merino crew base layer from Smartwool in a heavier thermal weight, so it's warmer than the REI layer.",
   },
   "trestles-eco-30": {
     asin: "B01IO4GC14",
