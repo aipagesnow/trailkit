@@ -503,7 +503,7 @@ export const extraRoundups: Roundup[] = [
   {
     "slug": "budget-rain-shells",
     "title": "Best Rain Coats Under $50 and Cheap Backup Jackets",
-    "description": "Cheap rain jackets for the car, day pack and short hikes, including a spare you can keep in the car: Columbia Watertight II, Frogg Toggs Ultra-Lite, and Marmot PreCip Eco.",
+    "description": "Cheap rain jackets for the car, day pack and short hikes, including a cheap spare: Columbia Watertight II, Frogg Toggs Ultra-Lite, and Marmot PreCip Eco.",
     "h1": "Best rain coats under $50, and cheap jackets for short hikes",
     "kicker": "Roundup · Rain",
     "category": "shells",

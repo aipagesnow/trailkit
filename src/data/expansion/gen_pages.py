@@ -168,7 +168,7 @@ roundups = [
        ("Do I need a windscreen?","Only one the stove maker allows. Trapping heat against a canister is how cheap setups fail."),
        ("How much fuel for a weekend?","One small canister is a lot of boils for two and not a week of real cooking.")],
       ["camping-stoves","canister-vs-liquid","windmaster-vs-pocketrocket"]),
-    R("budget-rain-shells","Best Rain Coats Under $50 and Cheap Backup Jackets","Cheap rain jackets for the car, day pack and short hikes, including a spare you can keep in the car: Columbia Watertight II, Frogg Toggs Ultra-Lite, and Marmot PreCip Eco.","Best rain coats under $50, and cheap jackets for short hikes","Roundup · Rain","shells",
+    R("budget-rain-shells","Best Rain Coats Under $50 and Cheap Backup Jackets","Cheap rain jackets for the car, day pack and short hikes, including a cheap spare: Columbia Watertight II, Frogg Toggs Ultra-Lite, and Marmot PreCip Eco.","Best rain coats under $50, and cheap jackets for short hikes","Roundup · Rain","shells",
       "For a cheap rain coat, the Frogg Toggs Ultra-Lite is the emergency spare: about 10 oz, cheap, and not built to live in. The Columbia Watertight II is the everyday cheap jacket for town rain and short hikes. The Marmot PreCip Eco is the step up if that cheap jacket will also see real trail. If you'll hike in the jacket all day, use the rain jackets under $150 page instead.",
       "Day hikers who want a spare in the pack or the car, and anyone who needs a basic rain jacket for short trips. Not a shell for a week of steady rain.",
       ["columbia-watertight","frogg-toggs","precip"],
