@@ -232,24 +232,25 @@ export function HubListing({
   );
 }
 
-export function StickyAmazon({ slugs, kind, priceNote = true }: { slugs: string[]; kind: "product" | "roundup" | "kit"; priceNote?: boolean }) {
+export function StickyAmazon({ slugs, kind, priceNote = true, kicker }: { slugs: string[]; kind: "product" | "roundup" | "kit"; priceNote?: boolean; kicker?: string }) {
   const listing = mainListing(slugs);
   if (!listing) return null;
   const asin = asinFor(listing.product.slug);
   if (!asin) return null;
   const { product, isDefault } = listing;
-  const kicker = kind === "product" || (kind === "kit" && isDefault)
-    ? product.name
-    : kind === "roundup" && isDefault
-      ? `Start here · ${product.name}`
-      : kind === "roundup"
-        ? `From this list · ${product.name}`
-        : `From this kit · ${product.name}`;
+  const label = kicker
+    ?? (kind === "product" || (kind === "kit" && isDefault)
+      ? product.name
+      : kind === "roundup" && isDefault
+        ? `Start here · ${product.name}`
+        : kind === "roundup"
+          ? `From this list · ${product.name}`
+          : `From this kit · ${product.name}`);
   return (
     <>
       <div className="h-36 md:hidden" aria-hidden />
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
-        <p className="truncate text-sm">{kicker}</p>
+        <p className="truncate text-sm">{label}</p>
         <div className="mt-1">
           <AmazonLink asin={asin} trackProduct={product.slug} label="See on Amazon" variant="blaze" className="w-full" />
         </div>
@@ -314,12 +315,14 @@ export function ProductSection({
   tone = "field",
   pageSlugs,
   priceNote = true,
+  foldWho = false,
 }: {
   product: Product;
   index: number;
   tone?: "field" | "money";
   pageSlugs?: string[];
   priceNote?: boolean;
+  foldWho?: boolean;
 }) {
   const top = index === 1;
   return (
@@ -339,8 +342,8 @@ export function ProductSection({
           <h3 className="mt-1 text-2xl">
             <a href={`/products/${product.slug}`} className="text-ink">{product.name}</a>
           </h3>
-          <p className="mt-3 max-w-3xl">{product.body}</p>
-          <p className="mt-2 max-w-3xl"><span className="font-bold">Who should buy it. </span>{product.who}</p>
+          <p className="mt-3 max-w-3xl">{foldWho ? `${product.body} ${product.who}` : product.body}</p>
+          {foldWho ? null : <p className="mt-2 max-w-3xl"><span className="font-bold">Who should buy it. </span>{product.who}</p>}
         </div>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">

@@ -1489,7 +1489,7 @@ export const extraProducts: Product[] = [
     "limit": "Heavier",
     "role": "Supportive leather-and-mesh boot",
     "summary": "A boot for people who want structure without a narrow Italian last.",
-    "body": "The Bridger is a fair wide-friendly boot to try next to the Targhee and the Renegade. Waterproof versions run warm. Dry them slowly, not on a heater. We'd break them in before any overnight.",
+    "body": "The Bridger is a fair wide-friendly boot to try next to the Targhee and the Renegade. Waterproof versions run warm. Dry them slowly, not on a heater.",
     "who": "If you carry a moderate pack and you want ankle support, this is a boot we'd try.",
     "pros": [
       "Supportive",
@@ -1905,7 +1905,7 @@ export const extraProducts: Product[] = [
     "limit": "Heavy and expensive, bad frying pan",
     "role": "Windproof boil system",
     "summary": "A radiator stove that boils in wind and does not care about your omelet.",
-    "body": "The Reactor is a specialist for alpine and shoulder-season trips, where a normal canister stove turns into a toy. It's overkill for a summer weekend in the trees. The pot is part of the system. Don't improvise a different pot and expect the same result.",
+    "body": "The Reactor is a specialist for alpine and shoulder-season trips, where a normal canister stove loses a lot of heat in the wind. It's overkill for a summer weekend in the trees. The pot is part of the system. Don't improvise a different pot and expect the same result. Integrated systems like this simmer poorly.",
     "who": "If your trips are cold and windy, and you're still in canister country, this is the stove we'd bring.",
     "pros": [
       "Excellent in wind",

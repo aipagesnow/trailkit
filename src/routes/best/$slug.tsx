@@ -40,7 +40,9 @@ function RoundupPage() {
     page.slug === "water-carry" ||
     page.slug === "cook-pots" ||
     page.slug === "camp-comfort" ||
-    page.slug === "solo-tents";
+    page.slug === "solo-tents" ||
+    page.slug === "camping-stoves" ||
+    page.slug === "hiking-boots-wide-feet";
   const editedToday = new Set([
     "water-carry",
     "cook-pots",
@@ -104,23 +106,37 @@ function RoundupPage() {
         <h1 className="text-4xl">{page.h1}</h1>
         <div id="answer" className="border-l-4 border-ink bg-spec p-4"><RichText text={page.answer} /></div>
         <Updated
-          date={editedToday.has(page.slug) ? "November 24, 2026" : undefined}
-          read={editedToday.has(page.slug) ? "6 min" : "8 min"}
+          date={
+            page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet"
+              ? "December 1, 2026"
+              : editedToday.has(page.slug)
+                ? "November 24, 2026"
+                : undefined
+          }
+          read={editedToday.has(page.slug) || page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet" ? "6 min" : "8 min"}
         />
         <Disclosure />
         {quietPrice ? <p className="text-sm text-muted">Check current price on the listing.</p> : null}
         <HowWePick
           limits={
-            FOOTWEAR_SLUGS.has(page.slug)
-              ? "Each pick is matched to a real limit on your trip: budget, weight, weather, foot width, or trip length."
-              : undefined
+            page.slug === "hiking-boots-wide-feet"
+              ? "Each pick is matched to a real limit on your trip: budget, weight, weather, or trip length."
+              : FOOTWEAR_SLUGS.has(page.slug)
+                ? "Each pick is matched to a real limit on your trip: budget, weight, weather, foot width, or trip length."
+                : undefined
           }
           specNote={
             quietPrice
               ? "We don't invent trail tests or scores. Specs are the maker's published figures, and they can change between model years."
               : undefined
           }
-          updated={editedToday.has(page.slug) ? "November 24, 2026" : undefined}
+          updated={
+            page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet"
+              ? "December 1, 2026"
+              : editedToday.has(page.slug)
+                ? "November 24, 2026"
+                : undefined
+          }
         />
         {pair ? (
           <p className="border border-line bg-spec p-3 text-sm">
@@ -136,7 +152,15 @@ function RoundupPage() {
           kind="roundup"
           priceNote={notePrices}
           plainAlt={tableOnlyPrice}
-          startNote={page.slug === "solo-tents" ? "The X-Mid 1 is not sold on Amazon US. The Lunar Solo on this list is." : undefined}
+          startNote={
+            page.slug === "solo-tents"
+              ? "The X-Mid 1 is not sold on Amazon US. The Lunar Solo on this list is."
+              : page.slug === "camping-stoves"
+                ? "It depends on the trip. At a drive-up site, start with the Coleman two-burner. For three-season backpacking, start with the Soto WindMaster."
+                : page.slug === "hiking-boots-wide-feet"
+                  ? "Start with the KEEN Targhee IV WP Mid if you want a traditional wide toe box. If you want a labeled wide, try the Merrell Moab 3 Mid Wide in your usual length."
+                  : undefined
+          }
           preferFirstAlternative={page.slug === "base-layers"}
         />
         {figures.map((route) => (
@@ -155,7 +179,17 @@ function RoundupPage() {
         </section>
         <section className="space-y-4">
           <h2 className="text-3xl">The picks</h2>
-          {picks.map((p, i) => <ProductSection key={p.slug} product={p} index={i + 1} tone="money" pageSlugs={page.productSlugs} priceNote={notePrices} />)}
+          {picks.map((p, i) => (
+            <ProductSection
+              key={p.slug}
+              product={p}
+              index={i + 1}
+              tone="money"
+              pageSlugs={page.productSlugs}
+              priceNote={notePrices}
+              foldWho={page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet"}
+            />
+          ))}
         </section>
         <section id="one" className="border-2 border-ink bg-paper p-4">
           <h2 className="text-3xl">If you only buy one</h2>
@@ -164,7 +198,18 @@ function RoundupPage() {
         <FaqList faqs={page.faqs} />
         <Related links={linksFor(page.related)} />
         {tableOnlyPrice ? null : <p className="border-t border-line pt-4 text-sm text-muted"><span className="font-bold">How this was framed. </span>{page.method}</p>}
-        <StickyAmazon slugs={page.slug === "base-layers" ? page.productSlugs.filter((slug) => slug !== "smartwool-classic-thermal") : page.productSlugs} kind="roundup" priceNote={notePrices} />
+        <StickyAmazon
+          slugs={page.slug === "base-layers" ? page.productSlugs.filter((slug) => slug !== "smartwool-classic-thermal") : page.productSlugs}
+          kind="roundup"
+          priceNote={notePrices}
+          kicker={
+            page.slug === "camping-stoves"
+              ? "Coleman for car camp · WindMaster for the trail"
+              : page.slug === "hiking-boots-wide-feet"
+                ? "KEEN Targhee IV WP Mid · or Moab 3 Mid Wide"
+                : undefined
+          }
+        />
       </article>
     </main>
   );
