@@ -169,7 +169,9 @@ function mainListing(slugs: string[]) {
   return undefined;
 }
 
-export function EarlyListingCta({ slugs, kind, priceNote = true, plainAlt = false, startNote, preferFirstAlternative = false }: { slugs: string[]; kind: "roundup" | "kit"; priceNote?: boolean; plainAlt?: boolean; startNote?: string; preferFirstAlternative?: boolean }) {
+type LabeledAmazonButton = { slug: string; label: string };
+
+export function EarlyListingCta({ slugs, kind, priceNote = true, plainAlt = false, startNote, preferFirstAlternative = false, labeledButtons }: { slugs: string[]; kind: "roundup" | "kit"; priceNote?: boolean; plainAlt?: boolean; startNote?: string; preferFirstAlternative?: boolean; labeledButtons?: LabeledAmazonButton[] }) {
   const first = getProduct(slugs[0] ?? "");
   // On pages such as /best/base-layers, keep the top box on the start-here pick's
   // closest Amazon listing instead of promoting a later pick that has a direct ASIN.
@@ -187,10 +189,32 @@ export function EarlyListingCta({ slugs, kind, priceNote = true, plainAlt = fals
     ?? (kind === "kit"
       ? (isDefault ? `${product.name}, from this kit.` : `From this kit on Amazon: ${product.name}.`)
       : (isDefault ? `Start here: ${product.name}.` : plainAlt ? `From this list on Amazon: ${product.name}.` : `The start-here pick isn't sold on Amazon US. From this list, the ${product.name} is.`));
+  const extra = (labeledButtons ?? [])
+    .map((item) => {
+      const pick = getProduct(item.slug);
+      const asin = pick ? asinFor(pick.slug) : undefined;
+      return pick && asin ? { ...item, product: pick, asin } : null;
+    })
+    .filter((item): item is { slug: string; label: string; product: Product; asin: string } => item != null);
   return (
     <div className="border border-line bg-paper p-4">
       <p className="max-w-3xl text-sm">{line}</p>
-      <AmazonButton product={product} priceNote={priceNote} />
+      {extra.length >= 2 ? (
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          {extra.map((item) => (
+            <AmazonLink
+              key={item.slug}
+              asin={item.asin}
+              trackProduct={item.product.slug}
+              label={item.label}
+              variant="blaze"
+              className="w-full sm:flex-1"
+            />
+          ))}
+        </div>
+      ) : (
+        <AmazonButton product={product} priceNote={priceNote} />
+      )}
     </div>
   );
 }
@@ -232,7 +256,36 @@ export function HubListing({
   );
 }
 
-export function StickyAmazon({ slugs, kind, priceNote = true, kicker }: { slugs: string[]; kind: "product" | "roundup" | "kit"; priceNote?: boolean; kicker?: string }) {
+export function StickyAmazon({ slugs, kind, priceNote = true, kicker, labeledButtons }: { slugs: string[]; kind: "product" | "roundup" | "kit"; priceNote?: boolean; kicker?: string; labeledButtons?: LabeledAmazonButton[] }) {
+  const extras = (labeledButtons ?? [])
+    .map((item) => {
+      const pick = getProduct(item.slug);
+      const asin = pick ? asinFor(pick.slug) : undefined;
+      return pick && asin ? { ...item, product: pick, asin } : null;
+    })
+    .filter((item): item is { slug: string; label: string; product: Product; asin: string } => item != null);
+  if (extras.length >= 2) {
+    return (
+      <>
+        <div className="h-24 md:hidden" aria-hidden />
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
+          <div className="flex gap-2">
+            {extras.map((item) => (
+              <AmazonLink
+                key={item.slug}
+                asin={item.asin}
+                trackProduct={item.product.slug}
+                label={item.label}
+                variant="blaze"
+                className="min-w-0 flex-1 px-2 text-xs sm:text-sm"
+              />
+            ))}
+          </div>
+          {priceNote ? <p className="mt-1 text-xs text-muted">Check current price on the listing.</p> : null}
+        </div>
+      </>
+    );
+  }
   const listing = mainListing(slugs);
   if (!listing) return null;
   const asin = asinFor(listing.product.slug);

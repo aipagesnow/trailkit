@@ -1095,7 +1095,7 @@ export const products: Product[] = [
     summary: "A field-maintainable liquid stove for cold and travel, not for a July weekend.",
     body: "Liquid fuel is the cold-weather and international answer. It's the wrong stove if canisters are at the trailhead store and the nights are mild. You'll need to pump it, and you'll have to keep the fuel line clean. That's the cost of a flame that still works when canister pressure drops.",
     who: "This is for you if you're a winter-edge backpacker, or a traveler who can't count on canisters.",
-    pros: ["Works in cold", "Field-maintainable", "There are multi-fuel versions"],
+    pros: ["Works in cold", "Field-maintainable", "Multi-fuel versions available"],
     cons: ["Heavier", "More steps"],
     specs: [
       { label: "Fuel", value: "Liquid" },

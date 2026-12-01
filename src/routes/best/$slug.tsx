@@ -8,8 +8,21 @@ import { QuickTable } from "@/components/site/quick-table";
 import { TkImage } from "@/components/site/tk-image";
 import { IllustrativeCaption } from "@/components/site/illustrative-caption";
 import { INTENT_PAIRS } from "@/data/hubs";
+import { lastUpdatedFor } from "@/data/last-updated";
 import { imageFor } from "@/data/images";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
+
+function formatUpdatedDate(iso?: string) {
+  if (!iso) return undefined;
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day) return undefined;
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 export const Route = createFileRoute("/best/$slug")({
   loader: ({ params }) => {
@@ -55,6 +68,10 @@ function RoundupPage() {
     "ultralight-packs",
   ]);
   const notePrices = !quietPrice && !tableOnlyPrice;
+  const thisPassUpdated =
+    page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet"
+      ? formatUpdatedDate(lastUpdatedFor(`/best/${page.slug}`))
+      : undefined;
   const figures = [
     page.slug === "backpacking-tents" ? "/inline/tents-freestanding-vs-pole" : "",
     page.slug === "backpacking-tents" ? "/inline/tents-vestibule-rain" : "",
@@ -107,11 +124,8 @@ function RoundupPage() {
         <div id="answer" className="border-l-4 border-ink bg-spec p-4"><RichText text={page.answer} /></div>
         <Updated
           date={
-            page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet"
-              ? "December 1, 2026"
-              : editedToday.has(page.slug)
-                ? "November 24, 2026"
-                : undefined
+            thisPassUpdated
+              ?? (editedToday.has(page.slug) ? "November 24, 2026" : undefined)
           }
           read={editedToday.has(page.slug) || page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet" ? "6 min" : "8 min"}
         />
@@ -131,11 +145,8 @@ function RoundupPage() {
               : undefined
           }
           updated={
-            page.slug === "camping-stoves" || page.slug === "hiking-boots-wide-feet"
-              ? "December 1, 2026"
-              : editedToday.has(page.slug)
-                ? "November 24, 2026"
-                : undefined
+            thisPassUpdated
+              ?? (editedToday.has(page.slug) ? "November 24, 2026" : undefined)
           }
         />
         {pair ? (
@@ -158,8 +169,21 @@ function RoundupPage() {
               : page.slug === "camping-stoves"
                 ? "It depends on the trip. At a drive-up site, start with the Coleman two-burner. For three-season backpacking, start with the Soto WindMaster."
                 : page.slug === "hiking-boots-wide-feet"
-                  ? "Start with the KEEN Targhee IV WP Mid if you want a traditional wide toe box. If you want a labeled wide, try the Merrell Moab 3 Mid Wide in your usual length."
+                  ? "KEEN Targhee IV WP Mid, or Merrell Moab 3 Mid Wide."
                   : undefined
+          }
+          labeledButtons={
+            page.slug === "camping-stoves"
+              ? [
+                  { slug: "coleman-2burner", label: "Coleman" },
+                  { slug: "windmaster", label: "WindMaster" },
+                ]
+              : page.slug === "hiking-boots-wide-feet"
+                ? [
+                    { slug: "targhee-iv", label: "KEEN" },
+                    { slug: "moab-3-wide", label: "Moab 3 Mid Wide" },
+                  ]
+                : undefined
           }
           preferFirstAlternative={page.slug === "base-layers"}
         />
@@ -202,11 +226,17 @@ function RoundupPage() {
           slugs={page.slug === "base-layers" ? page.productSlugs.filter((slug) => slug !== "smartwool-classic-thermal") : page.productSlugs}
           kind="roundup"
           priceNote={notePrices}
-          kicker={
+          labeledButtons={
             page.slug === "camping-stoves"
-              ? "Coleman for car camp · WindMaster for the trail"
+              ? [
+                  { slug: "coleman-2burner", label: "Coleman" },
+                  { slug: "windmaster", label: "WindMaster" },
+                ]
               : page.slug === "hiking-boots-wide-feet"
-                ? "KEEN Targhee IV WP Mid · or Moab 3 Mid Wide"
+                ? [
+                    { slug: "targhee-iv", label: "KEEN" },
+                    { slug: "moab-3-wide", label: "Moab 3 Mid Wide" },
+                  ]
                 : undefined
           }
         />

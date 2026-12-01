@@ -259,7 +259,7 @@ export const roundups: Roundup[] = [
     kicker: "Roundup · Kitchen",
     category: "stoves",
     answer:
-      "Pick the stove by your trip. At a drive-up site, a two-burner such as the Coleman is the right tool, and ounces don't matter. For three-season backpacking, a canister stove such as the Soto WindMaster is the one we'd start with. For cold trips or an uncertain canister supply, the MSR WhisperLite runs on liquid fuel. If dinner is only boiling water, use an integrated system: the Jetboil MiniMo for coffee and freezer-bag meals, or the MSR Reactor for wind and cold. Never run a stove in a tent.",
+      "Pick the stove by your trip. At a drive-up site, a two-burner such as the Coleman is the right tool, and ounces don't matter. For three-season backpacking, a canister stove such as the Soto WindMaster is the one we'd start with. For cold trips or an uncertain canister supply, the MSR WhisperLite runs on liquid fuel. If dinner is only boiling water, use an integrated system: the Jetboil MiniMo for coffee and freezer-bag meals, or the MSR Reactor for wind and shoulder-season. Never run a stove in a tent.",
     teaser: "Match the stove to your trip. A two-burner at the car, the WindMaster for three-season miles, the WhisperLite in the cold.",
     who: "You're deciding which kind of stove fits the trip: car camping, cold weather, or boil-only meals.",
     productSlugs: ["coleman-2burner", "windmaster", "whisperlite", "minimo", "msr-reactor"],
